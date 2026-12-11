@@ -13,4 +13,4 @@ Lo iré explicando a la par que lo voy subiendo.
 ## Contacto
 
 Esto es con motivo de darme a conocer, pricipalmente cara a empleadores.
-Mi contacto es **andresgomsaa@proton.me**, o este mismo perfil de github. Informalmente en discord estoy como duck.a, aunque tampoco lo uso demasiado. Seguramente tenga más métodos de contacto publicados en mi web, pero en principio el principal es este.
+Mi contacto es **andresgomsaa@proton.me**, o este mismo perfil de github. Seguramente tenga más métodos de contacto publicados en mi web, pero en principio el principal es este.
