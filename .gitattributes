@@ -1,0 +1,38 @@
+# ============================================================
+# .gitattributes - Control de formato de texto en los archivos
+# ============================================================
+
+# Esto es para que Git interprete los saltos de línea correctamente.
+# Parte del problema de que cada sistema (Windows y Linux) usa su propio formato de texto. Linux usa el LF, y Windows el CRLF. Esto hace que si programas en Windows un script de Linux, se guarde con el formato de Windows y luego desde Linux intentes ejecutar un script con caracteres de Windows, los cuales no funcionan. Y viceversa.
+# Con esta configuración le mandas a Git formatear el texto de cada tipo de archivo con su tipo correspondiente configurado. Y si no viene en la lista, por la línea de text=auto se guarda como LF, de Linux, debido a que prácticamente todo va a ser para Linux.
+
+
+# Por defecto, Git detecta él solo qué ficheros son de texto
+# y los guarda en el repositorio con saltos de línea LF (Linux)
+* text=auto
+
+# Scripts y configuraciones de Linux: SIEMPRE en LF,
+# si no, bash falla con el error $'\r': command not found
+*.sh    text eol=lf
+*.bash  text eol=lf
+*.conf  text eol=lf
+*.cfg   text eol=lf
+*.ini   text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.env.example text eol=lf
+Dockerfile text eol=lf
+
+# Scripts de Windows: SIEMPRE en CRLF, que es lo que espera Windows
+*.ps1   text eol=crlf
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+
+# Ficheros binarios: Git no debe tocarlos nunca
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.pdf   binary
+*.zip   binary
+*.gz    binary

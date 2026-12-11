@@ -1,0 +1,44 @@
+# ============================================================
+# .gitignore - Ficheros que NUNCA se suben a GitHub
+# ============================================================
+
+# Lista de archivos que no se deben subir a Github por motivos principalmente de seguridad. Entre estos archivos pues puede haber contraseñas, variables de entorno, claves de API, datos privados del servidor o del autor... Cosas que no deberían estar públicas por defecto.
+
+# --- Secretos y contraseñas ---
+# Ficheros de variables con contraseñas, tokens, etc.
+.env
+*.env
+# Excepción: la plantilla de ejemplo SÍ se sube (sin datos reales)
+!.env.example
+
+# Claves privadas y certificados
+*.key
+*.pem
+*.crt
+*.p12
+id_rsa*
+id_ed25519*
+
+# Configuración real de WordPress (lleva la contraseña de la BD)
+wp-config.php
+
+# --- Copias de seguridad y bases de datos ---
+# Carpeta de backups y volcados de MariaDB/MySQL
+backups/
+*.sql
+*.sql.gz
+*.tar.gz
+
+# --- Logs ---
+# Los logs pueden contener IPs y datos que no interesa publicar
+*.log
+logs/
+
+# --- Basura de Windows ---
+Thumbs.db
+desktop.ini
+
+# --- Ficheros temporales de editores ---
+*.swp
+*~
+*.bak
