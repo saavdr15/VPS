@@ -90,17 +90,34 @@ fi
 paso "6/7" "Ajustes de seguridad del sistema"
 # ------------------------------------------------------------
 # umask 027: los ficheros nuevos no son legibles por "otros" usuarios
+# En Debian 13 la línea UMASK puede no venir en login.defs: si está la
+# cambio, y si no, la añado
 respaldar /etc/login.defs
-sed -i 's/^UMASK.*/UMASK\t\t027/' /etc/login.defs
+if grep -q '^UMASK' /etc/login.defs; then
+    sed -i 's/^UMASK.*/UMASK\t\t027/' /etc/login.defs
+else
+    printf 'UMASK\t\t027\n' >> /etc/login.defs
+fi
 ok "umask por defecto 027"
 
 # Banner legal: no protege nada técnicamente, pero deja claro
 # que el acceso no autorizado está prohibido
+# Lleva también la versión en inglés, que es la que reconocen las
+# herramientas de auditoría como Lynis
 BANNER="Acceso restringido. Solo usuarios autorizados.
-Toda la actividad queda registrada."
+Toda la actividad queda registrada.
+Authorized access only. All activity is monitored and logged.
+Unauthorized access is prohibited and will be prosecuted."
 echo "$BANNER" > /etc/issue
 echo "$BANNER" > /etc/issue.net
 ok "Banner legal en /etc/issue y /etc/issue.net"
+
+# debsums comprueba cada semana que los ficheros de los paquetes
+# no se han modificado (por ejemplo, un binario cambiado por un atacante)
+if [ -f /etc/default/debsums ]; then
+    sed -i 's/^CRON_CHECK=.*/CRON_CHECK=weekly/' /etc/default/debsums
+    ok "Comprobación semanal de debsums activada"
+fi
 
 # LLMNR es para resolver nombres en redes locales de Windows,
 # en un servidor en Internet no pinta nada y deja un puerto escuchando
